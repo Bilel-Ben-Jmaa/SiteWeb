@@ -717,7 +717,6 @@
 
     const hasFeats = Array.isArray(p.features) && p.features.length > 0;
     const feats = hasFeats ? h("ul", { class:"feat" }, p.features.map(f => h("li", {}, f))) : null;
-    const tech = h("div", { class:"tech" }, (p.tech || []).map(t => h("span", {}, t)));
 
     const versHost = h("div", { class:"vers", id:"versions" }, h("div", { class:"spin2" }));
     const versTitle = h("h4", { id:"versTitle" }, "Versions disponibles");
@@ -731,7 +730,6 @@
       feats,
       isPaid ? plansTitle : null,
       isPaid ? plansBlock(p) : null,
-      h("div", { style:"margin-top:18px" }, tech),
       versTitle,
       versHost
     );
