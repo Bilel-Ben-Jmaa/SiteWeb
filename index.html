@@ -220,6 +220,25 @@
   .note a{color:var(--acc);text-decoration:underline}
   .spin2{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:spin 0.8s linear infinite;margin:6px auto}
 
+  /* ---------- licence badges + plans ---------- */
+  .trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lic{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid;letter-spacing:.02em}
+  .lic.free{color:#4ade80;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.08)}
+  .lic.paid{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:6px}
+  .plan{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .plan.best{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+  .plan .pn{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+  .plan .pp{font-family:var(--display);font-weight:800;font-size:1.9rem;letter-spacing:-.03em;line-height:1.15}
+  .plan .pp small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute);letter-spacing:0;margin-top:2px}
+  .plan .pt{color:var(--mute);font-size:13.5px;flex:1;min-height:1.2em}
+  .plan .pb{position:absolute;top:-10px;right:14px}
+  .plan a.pick{margin-top:12px;text-align:center;font-family:var(--mono);font-size:12.5px;padding:10px 14px;border-radius:10px;
+    border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc);transition:.25s}
+  .plan a.pick:hover{background:var(--acc);color:#04101f;transform:translateY(-2px)}
+  .plan.best a.pick{background:var(--acc);color:#04101f}
+  .paynote{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.7}
+
   /* ---------- About ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
   .about p{font-size:clamp(17px,1.7vw,21px);color:#c8d8f2;max-width:560px}
@@ -523,15 +542,20 @@
     el.innerHTML = `
       <span class="num">${String(n).padStart(2,"0")}</span>
       <div class="plate">${iconHTML(p)}</div>
-      <div class="tag"></div>
+      <div class="trow"><div class="tag"></div><span class="lic"></span></div>
       <h3></h3>
       <p></p>
       <div class="tech"></div>
       <div class="acts"></div>`;
-    el.querySelector(".tag").textContent = p.tag;
+    el.querySelector(".tag").textContent = p.tag || "Application";
     el.querySelector("h3").textContent = p.name;
-    el.querySelector("p").textContent = p.description;
+    const lic = el.querySelector(".lic"), paid = p.license === "paid";
+    lic.classList.add(paid ? "paid" : "free");
+    lic.textContent = paid ? "Payant" : "Gratuit";
+    const pEl = el.querySelector("p");
+    if (p.description) pEl.textContent = p.description; else pEl.remove();
     (p.tech || []).forEach(t => el.querySelector(".tech").append(h("span", {}, t)));
+    if (!(p.tech || []).length) el.querySelector(".tech").remove();
     const acts = el.querySelector(".acts");
     acts.append(
       h("button", { class: "dl", type: "button", "data-dl": i }, "Télécharger ↓"),
@@ -583,6 +607,18 @@
     } catch(e){ return { ok:false, reason:"network", list:[] }; }
   }
 
+  /* releases d'une app : filtre par préfixe de tag (dépôt partagé) et cache les fichiers internes (.maj) */
+  const HIDDEN_FILES = /\.maj$/i;
+  async function loadFor(p){
+    const res = await loadReleases(p.repo);
+    if (!res.ok) return res;
+    const pre = (p.tagPrefix || "").toLowerCase();
+    const list = res.list
+      .filter(r => !pre || r.tag.toLowerCase().startsWith(pre))
+      .map(r => Object.assign({}, r, { files: r.files.filter(f => !HIDDEN_FILES.test(f.name)) }));
+    return Object.assign({}, res, { list });
+  }
+
   /* ---------- modal ---------- */
   const modal = document.getElementById("modal");
   const sheet = document.getElementById("sheet");
@@ -609,10 +645,11 @@
 
   async function quickDownload(i, btn){
     const p = PROJECTS[i];
+    if (p.license === "paid") { openApp(i, "plans"); return; }
     const label = btn.textContent;
     btn.classList.add("busy"); btn.textContent = "Préparation…";
     let url = null, name = "";
-    const res = await loadReleases(p.repo);
+    const res = await loadFor(p);
     const latest = res.list.find(r => !r.pre && r.files.length) || res.list.find(r => r.files.length);
     if (latest) { const f = pickFile(latest.files); url = f.url; name = latest.tag; }
     else if ((p.downloads || []).length) { url = p.downloads[0].url; name = p.downloads[0].version || ""; }
@@ -629,8 +666,27 @@
     }
   }
 
+  /* ---------- abonnement (apps payantes) ---------- */
+  function plansBlock(p){
+    const list = typeof PLANS !== "undefined" ? PLANS : [];
+    const m = list.find(x => x.id === "monthly"), y = list.find(x => x.id === "yearly");
+    const save = m && y ? m.price * 12 - y.price : 0;
+    const wrap = h("div", { class:"plans" });
+    list.forEach(pl => {
+      const free = !pl.price;
+      wrap.append(h("div", { class:"plan" + (pl.best ? " best" : "") },
+        pl.best && save > 0 ? h("span", { class:"pb badge" }, "−" + save + " DT") : null,
+        h("div", { class:"pn" }, pl.name),
+        h("div", { class:"pp" }, free ? "Gratuit" : pl.price + " DT", h("small", {}, pl.unit)),
+        h("div", { class:"pt" }, pl.note || "")));
+    });
+    return h("div", {}, wrap, h("div", { class:"paynote" },
+      "L’application s’active avec un abonnement. L’installateur est disponible ci-dessous."));
+  }
+
   async function openApp(i, go){
     const p = PROJECTS[i];
+    const isPaid = p.license === "paid";
     lastFocus = document.activeElement;
     sheet.style.setProperty("--acc", p.accent || "#38bdf8");
     sheet.innerHTML = "";
@@ -640,7 +696,7 @@
 
     const head = h("div", { class:"mh" },
       h("div", { class:"plate", html: iconHTML(p) }),
-      h("div", {}, h("div", { class:"tag" }, p.tag), h("h3", { id:"mTitle" }, p.name))
+      h("div", {}, h("div", { class:"trow" }, h("div", { class:"tag" }, p.tag || "Application"), h("span", { class:"lic " + (isPaid ? "paid" : "free") }, isPaid ? "Payant" : "Gratuit")), h("h3", { id:"mTitle" }, p.name))
     );
 
     const hasFeats = Array.isArray(p.features) && p.features.length > 0;
@@ -649,13 +705,16 @@
 
     const versHost = h("div", { class:"vers", id:"versions" }, h("div", { class:"spin2" }));
     const versTitle = h("h4", { id:"versTitle" }, "Versions disponibles");
+    const plansTitle = h("h4", { id:"plansTitle" }, "Abonnement");
 
     sheet.append(
       close,
       head,
-      h("p", { class:"lead" }, p.long || p.description),
+      (p.long || p.description) ? h("p", { class:"lead" }, p.long || p.description) : null,
       hasFeats ? h("h4", {}, "Fonctionnalités") : null,
       feats,
+      isPaid ? plansTitle : null,
+      isPaid ? plansBlock(p) : null,
       h("div", { style:"margin-top:18px" }, tech),
       versTitle,
       versHost
@@ -666,7 +725,7 @@
     sheet.scrollTop = 0;
     close.focus();
 
-    const res = await loadReleases(p.repo);
+    const res = await loadFor(p);
     versHost.innerHTML = "";
     const repoUrl = ghUrl + "/" + p.repo;
     let shown = 0;
@@ -711,6 +770,7 @@
     }
 
     if (go === "versions") versTitle.scrollIntoView({ behavior:"smooth", block:"start" });
+    else if (go === "plans" && isPaid) plansTitle.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 
   /* ---------- contact buttons ---------- */

@@ -37,8 +37,8 @@ const CV = {
   ],
   // Formations que j’ai animées (moi le formateur)
   teaching: [
-    { when: "YouTube", what: "Formateur — série de formations vidéo",
-      where: "Formation conçue et animée par moi",
+    // Pour ajouter une formation : copie le bloc { … } ci-dessous et colle-le à la suite
+    { when: "YouTube", what: "Formation AutoCAD",
       url: "https://www.youtube.com/playlist?list=PLHeHdC0Jwbeo",
       urlLabel: "▶ Voir la playlist ↗" },
   ],
@@ -63,15 +63,44 @@ const CV = {
 const PROJECTS = [
   {
     name: "DIBA",
+    tag: "Génie civil",
     category: "civil",
-    soon: true,
+    license: "paid",
+    description:
+      "Calcul de béton armé selon le BAEL et l’Eurocode, avec vue 3D, plans PDF, export DXF et export IFC.",
+    long:
+      "DIBA est un programme de calcul de béton armé. À partir des données de l’ouvrage, il effectue les vérifications selon le BAEL et l’Eurocode, affiche le modèle en vue 3D, puis génère les plans et les fichiers d’échange (DXF, IFC).",
+    features: [
+      "Calcul de béton armé selon le BAEL et l’Eurocode",
+      "Vue 3D du modèle dans l’application",
+      "Génération des plans en PDF",
+      "Export DXF",
+      "Export IFC (BIM)",
+    ],
+    tech: ["BAEL", "Eurocode", "3D", "PDF", "DXF", "IFC"],
+    repo: "DIBA-Releases",
     icon: LOGOS.diba,
     accent: "#0e9aa7",
   },
   {
     name: "DICM",
+    tag: "Génie civil",
     category: "civil",
-    soon: true,
+    license: "paid",
+    description:
+      "Calcul de charpente métallique, avec vue 3D, plans PDF, export DXF et export IFC.",
+    long:
+      "DICM est un programme de calcul de charpente métallique. Comme DIBA, il affiche le modèle en vue 3D et génère les plans et les fichiers d’échange (DXF, IFC) à partir des résultats du calcul.",
+    features: [
+      "Calcul de charpente métallique",
+      "Vue 3D du modèle dans l’application",
+      "Génération des plans en PDF",
+      "Export DXF",
+      "Export IFC (BIM)",
+    ],
+    tech: ["Charpente métallique", "3D", "PDF", "DXF", "IFC"],
+    repo: "DICM-Releases",
+    tagPrefix: "dicm-",         // ne montre que les releases dont le tag commence par dicm-
     icon: LOGOS.dicm,
     accent: "#ec4899",
   },
@@ -97,6 +126,7 @@ const PROJECTS = [
       "Démarrage automatique avec Windows et choix de la langue",
     ],
     tech: ["Windows", "Desktop"],
+    license: "free",
     repo: "Iconic-Desktop-Setup",
     icon: LOGOS.iconicDesktop,
     accent: "#a78bfa",
@@ -118,9 +148,18 @@ const PROJECTS = [
       "Lancement automatique au démarrage de Windows",
     ],
     tech: ["Windows"],
+    license: "free",
     repo: "ChakChoka-Setup",
     icon: LOGOS.chakchoka,
     accent: "#f97316",
     downloads: [],
   },
+];
+
+// Abonnements des applications payantes (modifie les prix ici)
+const PLANS = [
+  { id: "monthly", name: "Mensuel", price: 18,  unit: "/ mois" },
+  { id: "yearly",  name: "Annuel",  price: 200, unit: "/ an", best: true },
+  { id: "student", name: "Étudiant", price: 0,  unit: "pendant 1 an",
+    note: "Sur présentation de la carte étudiant." },
 ];
