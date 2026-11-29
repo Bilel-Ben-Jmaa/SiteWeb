@@ -77,7 +77,7 @@ const PROJECTS = [
       "Export DXF",
       "Export IFC (BIM)",
     ],
-    tech: ["BAEL", "Eurocode", "3D", "PDF", "DXF", "IFC"],
+    tech: ["BAEL", "Eurocode", "Poteau", "Semelle", "Dalle"],
     repo: "DIBA-Releases",
     icon: LOGOS.diba,
     accent: "#0e9aa7",
@@ -98,7 +98,7 @@ const PROJECTS = [
       "Export DXF",
       "Export IFC (BIM)",
     ],
-    tech: ["Charpente métallique", "3D", "PDF", "DXF", "IFC"],
+    tech: ["Charpente métallique", "Panne", "Ferme", "Assemblage"],
     repo: "DICM-Releases",
     tagPrefix: "dicm-",         // ne montre que les releases dont le tag commence par dicm-
     icon: LOGOS.dicm,
@@ -106,8 +106,24 @@ const PROJECTS = [
   },
   {
     name: "DIOA",
+    tag: "Génie civil",
     category: "civil",
-    soon: true,
+    license: "paid",
+    description:
+      "Calcul et dimensionnement des ouvrages d’art, avec vue 3D, plans PDF et export DXF.",
+    long:
+      "DIOA est un programme de calcul et de dimensionnement des ouvrages d’art. Il permet de concevoir et d’analyser différents types d’ouvrages, avec une visualisation 3D du modèle et la génération des plans et des fichiers d’échange à partir des résultats du calcul.",
+    features: [
+      "Calcul et dimensionnement des ouvrages d’art",
+      "Étude des dalots, buses et ponts",
+      "Vue 3D du modèle dans l’application",
+      "Génération des plans en PDF",
+      "Export DXF",
+      "Export IFC (BIM)",
+    ],
+    tech: ["Ouvrages d’art", "Dalots", "Buses", "Ponts"],
+    repo: "DIOA-Releases",
+    tagPrefix: "dioa-",
     icon: LOGOS.dioa,
     accent: "#ee6c2d",
   },
