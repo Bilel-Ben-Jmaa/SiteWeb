@@ -645,7 +645,6 @@
 
   async function quickDownload(i, btn){
     const p = PROJECTS[i];
-    if (p.license === "paid") { openApp(i, "plans"); return; }
     const label = btn.textContent;
     btn.classList.add("busy"); btn.textContent = "Préparation…";
     let url = null, name = "";
@@ -660,9 +659,10 @@
       a.href = url; a.download = ""; a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => { btn.textContent = label; }, 2500);
+      if (p.license === "paid") openApp(i, "plans");   // téléchargement lancé + affichage des abonnements
     } else {
       btn.textContent = label;
-      openApp(i, "versions");
+      openApp(i, p.license === "paid" ? "plans" : "versions");
     }
   }
 
