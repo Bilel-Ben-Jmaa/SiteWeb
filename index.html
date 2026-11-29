@@ -659,10 +659,9 @@
       a.href = url; a.download = ""; a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => { btn.textContent = label; }, 2500);
-      if (p.license === "paid") openApp(i, "plans");   // téléchargement lancé + affichage des abonnements
     } else {
       btn.textContent = label;
-      openApp(i, p.license === "paid" ? "plans" : "versions");
+      openApp(i, "versions");
     }
   }
 
