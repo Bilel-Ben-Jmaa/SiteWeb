@@ -1,6 +1,6 @@
 const LOGOS = {
-  site:          "logo.png",
-  favicon:       "favicon.png",
+  site:          "logo-full.png",
+  favicon:       "favicon-icon.png",
 
   diba:          "diba.png",
   dicm:          "dicm.png",
