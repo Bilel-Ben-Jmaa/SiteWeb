@@ -14,7 +14,7 @@ const PROFILE = {
   name: "Bilel Ben Jmaa",
   role: "Ingénieur en génie civil",
   school: "ENIS · Sfax, Tunisie",
-  chips: ["Curiosité", "Innovation", "Détermination"],
+  chips: ["Créativité", "Innovation", "Précision"],
   tagline:
     "Je relie le calcul de structures et la programmation : des outils qui automatisent les vérifications et les plans.",
   email: "bilelbenjmaa.pro@gmail.com",
@@ -53,11 +53,7 @@ const CV = {
     "Construction en béton", "Construction métallique", "Ouvrages d’art / Routes",
     "Hydrologie / Hydraulique", "BIM / Modélisation", "Programmation",
   ],
-  languages: [
-    { name: "Arabe",    level: 100 },
-    { name: "Français", level: 30 },
-    { name: "Anglais",  level: 30 },
-  ],
+
 };
 
 const PROJECTS = [
@@ -67,7 +63,7 @@ const PROJECTS = [
     category: "civil",
     license: "paid",
     description:
-      "Calcul de béton armé selon le BAEL et l’Eurocode, avec vue 3D, plans PDF, export DXF et export IFC.",
+      "Calcul de béton armé, avec vue 3D, plans PDF, export DXF et export IFC.",
     long:
       "DIBA est un programme de calcul de béton armé. À partir des données de l’ouvrage, il effectue les vérifications selon le BAEL et l’Eurocode, affiche le modèle en vue 3D, puis génère les plans et les fichiers d’échange (DXF, IFC).",
     features: [
@@ -77,7 +73,7 @@ const PROJECTS = [
       "Export DXF",
       "Export IFC (BIM)",
     ],
-    tech: ["BAEL", "Eurocode", "Poteau", "Semelle", "Dalle"],
+    tech: ["Poteau", "Semelle", "Dalle"],
     repo: "DIBA-Releases",
     icon: LOGOS.diba,
     accent: "#0e9aa7",
@@ -90,15 +86,15 @@ const PROJECTS = [
     description:
       "Calcul de charpente métallique, avec vue 3D, plans PDF, export DXF et export IFC.",
     long:
-      "DICM est un programme de calcul de charpente métallique. Comme DIBA, il affiche le modèle en vue 3D et génère les plans et les fichiers d’échange (DXF, IFC) à partir des résultats du calcul.",
+      "DICM est un programme de calcul de charpente métallique. il affiche le modèle en vue 3D et génère les plans et les fichiers d’échange (DXF, IFC) à partir des résultats du calcul.",
     features: [
-      "Calcul de charpente métallique",
+      "Calcul de charpente métallique selon le NV65 et l’Eurocode",
       "Vue 3D du modèle dans l’application",
       "Génération des plans en PDF",
       "Export DXF",
       "Export IFC (BIM)",
     ],
-    tech: ["Charpente métallique", "Panne", "Ferme", "Assemblage"],
+    tech: ["Vent", "Panne", "Ferme", "Assemblage"],
     repo: "DICM-Releases",
     tagPrefix: "dicm-",         // ne montre que les releases dont le tag commence par dicm-
     icon: LOGOS.dicm,
@@ -121,7 +117,7 @@ const PROJECTS = [
       "Export DXF",
       "Export IFC (BIM)",
     ],
-    tech: ["Ouvrages d’art", "Dalots", "Buses", "Ponts"],
+    tech: ["Dalots", "Buses", "Ponts"],
     repo: "DIOA-Releases",
     tagPrefix: "dioa-",
     icon: LOGOS.dioa,

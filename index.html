@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilel Ben Jmaa — Ingénieur civil & développeur</title>
+<title>Bilel Ben Jmaa — Ingénieur civil</title>
 <meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : Iconic Desktop, ChakChoka, DIBA, DICM, DIOA.">
 <link rel="icon" type="image/png" href="favicon.png" id="favicon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -341,7 +341,7 @@
 <div class="bp" id="bp"></div>
 
 <nav>
-  <a class="logo" href="#top" aria-label="Accueil"><span class="mark"><img id="siteLogo" src="logo.png" alt="Logo de Bilel Ben Jmaa"></span><span id="navName">Bilel Ben Jmaa</span></a>
+  <a class="logo" href="#top" aria-label="Accueil"><span class="mark"><img id="siteLogo" src="logo.png" alt="Logo de Bilel Ben Jmaa"></span></a>
   <div class="links">
     <a href="#apps">Applications</a>
     <a href="#about">À propos</a>
@@ -415,8 +415,6 @@
     <div class="cvc rv"><h4>Expériences</h4><div class="tl" id="tlExp"></div></div>
     <div class="cvc rv" id="teachBox"><h4>Formations animées</h4><div class="tl" id="tlTeach"></div></div>
     <div class="cvc wide rv"><h4>Compétences</h4><div id="skills"></div></div>
-    <div class="cvc rv"><h4>Centres d’intérêt</h4><div class="tech" id="interests"></div></div>
-    <div class="cvc rv" id="langBox"><h4>Langues</h4><div id="langs"></div></div>
   </div>
 </section>
 
@@ -460,7 +458,6 @@
   const parts = PROFILE.name.toUpperCase().split(" ");
   document.getElementById("n1").textContent = parts[0];
   document.getElementById("n2").textContent = parts.slice(1).join(" ");
-  document.getElementById("navName").textContent = PROFILE.name;
   document.getElementById("tagline").textContent = PROFILE.tagline;
   document.getElementById("ghBtn").href = ghUrl;
   document.getElementById("yr").textContent = new Date().getFullYear();
@@ -816,15 +813,6 @@
     const sk = document.getElementById("skills");
     (CV.skills || []).forEach(g => sk.append(h("div", { class:"sg" },
       h("p", {}, g.title), h("div", { class:"tech" }, g.items.map(t => h("span", {}, t))))));
-    const it = document.getElementById("interests");
-    (CV.interests || []).forEach(t => it.append(h("span", {}, t)));
-    const lg = document.getElementById("langs");
-    if (CV.languages && CV.languages.length) {
-      CV.languages.forEach(l => {
-        const bar = h("div", { class:"bar" }, h("i", { style:"--w:" + l.level + "%" }));
-        lg.append(h("div", { class:"lang" }, h("div", { class:"t" }, l.name, h("span", {}, l.level + " %")), bar));
-      });
-    } else document.getElementById("langBox").remove();
   }
 
   /* ---------- QR code ---------- */
