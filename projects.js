@@ -102,6 +102,7 @@ const PROJECTS = [
   },
   {
     name: "DIOA Pro",
+    soon: true,                 // « Bientôt » tant qu'il n'y a pas de release sur GitHub ; devient normale automatiquement après
     tag: "Génie civil",
     category: "civil",
     license: "paid",

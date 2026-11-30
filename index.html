@@ -534,6 +534,38 @@
   /* ---------- cards ---------- */
   const grids = { civil: document.getElementById("gridCivil"), other: document.getElementById("gridOther") };
   const counts = { civil: 0, other: 0 };
+  function fillFull(el, p, i, n){
+    el.classList.remove("soon");
+  el.innerHTML = `
+    <span class="num">${String(n).padStart(2,"0")}</span>
+    <div class="plate">${iconHTML(p)}</div>
+    <div class="trow"><div class="tag"></div><span class="lic"></span></div>
+    <h3></h3>
+    <p></p>
+    <div class="tech"></div>
+    <div class="acts"></div>`;
+  el.querySelector(".tag").textContent = p.tag || "Application";
+  el.querySelector("h3").textContent = p.name;
+  const lic = el.querySelector(".lic"), paid = p.license === "paid";
+  lic.classList.add(paid ? "paid" : "free");
+  lic.textContent = paid ? "Payant" : "Gratuit";
+  const pEl = el.querySelector("p");
+  if (p.description) pEl.textContent = p.description; else pEl.remove();
+  (p.tech || []).forEach(t => el.querySelector(".tech").append(h("span", {}, t)));
+  if (!(p.tech || []).length) el.querySelector(".tech").remove();
+  const acts = el.querySelector(".acts");
+  acts.append(
+    h("button", { class: "dl", type: "button", "data-dl": i }, "Télécharger ↓"),
+    h("button", { type: "button", "data-open": i, "data-go": "top" }, "Détails"),
+    h("a", { href: ghUrl + "/" + p.repo, target: "_blank", rel: "noopener" }, "GitHub ↗")
+  );
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--x", (e.clientX - r.left) + "px");
+    el.style.setProperty("--y", (e.clientY - r.top) + "px");
+  });
+  }
+
   PROJECTS.forEach((p, i) => {
     const cat = p.category === "civil" ? "civil" : "other";
     const grid = grids[cat];
@@ -551,36 +583,13 @@
         <div class="soonb"><i></i>Bientôt <span>· قريبا</span></div>`;
       el.querySelector("h3").textContent = p.name;
       grid.appendChild(el);
+      // dès qu'une release (avec fichiers) existe sur GitHub, la carte devient normale automatiquement
+      loadFor(p).then(res => {
+        if (res.ok && res.list.some(r => r.files.length)) fillFull(el, p, i, n);
+      }).catch(() => {});
       return;
     }
-    el.innerHTML = `
-      <span class="num">${String(n).padStart(2,"0")}</span>
-      <div class="plate">${iconHTML(p)}</div>
-      <div class="trow"><div class="tag"></div><span class="lic"></span></div>
-      <h3></h3>
-      <p></p>
-      <div class="tech"></div>
-      <div class="acts"></div>`;
-    el.querySelector(".tag").textContent = p.tag || "Application";
-    el.querySelector("h3").textContent = p.name;
-    const lic = el.querySelector(".lic"), paid = p.license === "paid";
-    lic.classList.add(paid ? "paid" : "free");
-    lic.textContent = paid ? "Payant" : "Gratuit";
-    const pEl = el.querySelector("p");
-    if (p.description) pEl.textContent = p.description; else pEl.remove();
-    (p.tech || []).forEach(t => el.querySelector(".tech").append(h("span", {}, t)));
-    if (!(p.tech || []).length) el.querySelector(".tech").remove();
-    const acts = el.querySelector(".acts");
-    acts.append(
-      h("button", { class: "dl", type: "button", "data-dl": i }, "Télécharger ↓"),
-      h("button", { type: "button", "data-open": i, "data-go": "top" }, "Détails"),
-      h("a", { href: ghUrl + "/" + p.repo, target: "_blank", rel: "noopener" }, "GitHub ↗")
-    );
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--x", (e.clientX - r.left) + "px");
-      el.style.setProperty("--y", (e.clientY - r.top) + "px");
-    });
+    fillFull(el, p, i, n);
     grid.appendChild(el);
   });
 
