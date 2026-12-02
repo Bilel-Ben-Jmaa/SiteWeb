@@ -58,14 +58,15 @@ const CV = {
 
 const PROJECTS = [
   {
-    name: "DIBA Pro",
+    name: "DIBA",
+    soon: true,                 // « Bientôt » tant qu'il n'y a pas de release sur GitHub
     tag: "Génie civil",
     category: "civil",
     license: "paid",
     description:
       "Calcul de béton armé, avec vue 3D, plans PDF, export DXF et export IFC.",
     long:
-      "DIBA Pro est un programme de calcul de béton armé. À partir des données de l’ouvrage, il effectue les vérifications selon le BAEL et l’Eurocode, affiche le modèle en vue 3D, puis génère les plans et les fichiers d’échange (DXF, IFC).",
+      "DIBA est un programme de calcul de béton armé. À partir des données de l’ouvrage, il effectue les vérifications selon le BAEL et l’Eurocode, affiche le modèle en vue 3D, puis génère les plans et les fichiers d’échange (DXF, IFC).",
     features: [
       "Calcul de béton armé selon le BAEL et l’Eurocode",
       "Vue 3D du modèle dans l’application",
@@ -79,14 +80,15 @@ const PROJECTS = [
     accent: "#0e9aa7",
   },
   {
-    name: "DICM Pro",
+    name: "DICM",
+    soon: true,                 // « Bientôt » tant qu'il n'y a pas de release sur GitHub
     tag: "Génie civil",
     category: "civil",
     license: "paid",
     description:
       "Calcul de charpente métallique, avec vue 3D, plans PDF, export DXF et export IFC.",
     long:
-      "DICM Pro est un programme de calcul de charpente métallique. il affiche le modèle en vue 3D et génère les plans et les fichiers d’échange (DXF, IFC) à partir des résultats du calcul.",
+      "DICM est un programme de calcul de charpente métallique. il affiche le modèle en vue 3D et génère les plans et les fichiers d’échange (DXF, IFC) à partir des résultats du calcul.",
     features: [
       "Calcul de charpente métallique selon le NV65 et l’Eurocode",
       "Vue 3D du modèle dans l’application",
@@ -101,7 +103,7 @@ const PROJECTS = [
     accent: "#ec4899",
   },
   {
-    name: "DIOA Pro",
+    name: "DIOA",
     soon: true,                 // « Bientôt » tant qu'il n'y a pas de release sur GitHub ; devient normale automatiquement après
     tag: "Génie civil",
     category: "civil",
@@ -109,7 +111,7 @@ const PROJECTS = [
     description:
       "Calcul et dimensionnement des ouvrages d’art, avec vue 3D, plans PDF et export DXF.",
     long:
-      "DIOA Pro est un programme de calcul et de dimensionnement des ouvrages d’art. Il permet de concevoir et d’analyser différents types d’ouvrages, avec une visualisation 3D du modèle et la génération des plans et des fichiers d’échange à partir des résultats du calcul.",
+      "DIOA est un programme de calcul et de dimensionnement des ouvrages d’art. Il permet de concevoir et d’analyser différents types d’ouvrages, avec une visualisation 3D du modèle et la génération des plans et des fichiers d’échange à partir des résultats du calcul.",
     features: [
       "Calcul et dimensionnement des ouvrages d’art",
       "Étude des dalots, buses et ponts",
