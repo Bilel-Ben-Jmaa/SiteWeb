@@ -7,6 +7,7 @@ const LOGOS = {
   dioa:          "dioa.png",
   iconicDesktop: "iconic-desktop.png",
   chakchoka:     "chakchoka.png",
+  raccourcisArche: "raccourcis-arche.png",
 };
 
 const PROFILE = {
@@ -127,8 +128,31 @@ const PROJECTS = [
     accent: "#ee6c2d",
   },
   {
+    name: "Raccourcis ARCHE",
+    tag: "Outil",
+    description:
+      "Raccourcis clavier pour ARCHE 2024 : une touche suffit pour les manipulations répétitives.",
+    long:
+      "Raccourcis ARCHE automatise les manipulations répétitives dans GRAITEC ARCHE 2024 (Ossature et Poutre BAEL / EC2). Une seule touche ouvre le module ferraillage, saisit Fc28 / FeL / FeT, supprime les ailes d'une section, applique une section à toutes les travées ou passe les charges ponctuelles en barres bateaux. Le programme retrouve tout seul les menus, boutons et fenêtres d'ARCHE, même s'ils changent de place, et s'adapte à la mise à l'échelle de l'écran.",
+    features: [
+      "Ouverture du module ferraillage et saisie de Fc28 / FeL / FeT en une touche",
+      "Suppression des ailes de la travée sélectionnée",
+      "Section de la travée active appliquée à toutes les travées",
+      "Charges ponctuelles en barres bateaux (ou l'inverse) sur la travée sélectionnée",
+      "Configurations enregistrées (Fc28, FeL, FeT) et raccourcis personnalisables",
+      "Bouton ON / OFF, historique des actions et réduction près de l'horloge",
+      "Interface en français, anglais et arabe, thème clair ou sombre",
+    ],
+    tech: ["ARCHE 2024", "BAEL / EC2", "Windows"],
+    license: "free",
+    repo: "Raccourcis-ARCHE",
+    icon: LOGOS.raccourcisArche,
+    accent: "#22c55e",
+    downloads: [],
+  },
+  {
     name: "Iconic Desktop",
-    tag: "Application",
+    tag: "Outil",
     description:
       "Organise les icônes du bureau en groupes et accélère l'accès aux applications sous Windows.",
     long:
@@ -149,7 +173,7 @@ const PROJECTS = [
   },
   {
     name: "ChakChoka",
-    tag: "Application",
+    tag: "Outil",
     description:
       "Corrige instantanément les textes tapés avec la mauvaise langue de clavier.",
     long:

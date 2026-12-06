@@ -4,8 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilel Ben Jmaa — Ingénieur civil</title>
-<meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : Iconic Desktop, ChakChoka, DIBA Pro, DICM Pro, DIOA Pro.">
+<meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, Raccourcis ARCHE, Iconic Desktop, ChakChoka.">
 <link rel="icon" type="image/png" href="favicon-icon.png" id="favicon">
+<script>
+/* Thème : "auto" (suit Windows / le téléphone), "light" ou "dark". Appliqué avant l'affichage (pas de flash). */
+(function(){
+  var mode = "auto";
+  try { mode = localStorage.getItem("theme") || "auto"; } catch(e){}
+  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+  function apply(m){
+    var t = m === "auto" ? (mq && mq.matches ? "light" : "dark") : m;
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.setAttribute("data-mode", m);
+  }
+  apply(mode);
+  window.__setTheme = function(m){
+    try { localStorage.setItem("theme", m); } catch(e){}
+    apply(m);
+  };
+  if (mq && mq.addEventListener) mq.addEventListener("change", function(){
+    var m = "auto"; try { m = localStorage.getItem("theme") || "auto"; } catch(e){}
+    if (m === "auto") apply("auto");
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -332,6 +354,59 @@
     .logo{font-size:11.5px}
     .mark img{height:22px}
   }
+  /* ---------- Sélecteur de thème (Auto / Clair / Sombre) ---------- */
+  .navr{display:flex;align-items:center;gap:10px}
+  .theme{display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(120,170,255,.06)}
+  .theme button{width:32px;height:28px;border-radius:99px;font-size:14px;line-height:1;color:var(--mute);display:grid;place-items:center;transition:.25s}
+  .theme button:hover{color:var(--ink)}
+  html[data-mode="auto"] .theme [data-m="auto"],
+  html[data-mode="light"] .theme [data-m="light"],
+  html[data-mode="dark"] .theme [data-m="dark"]{background:var(--cyan);color:#fff;box-shadow:0 6px 16px -8px var(--cyan)}
+
+  /* ---------- Thème clair ---------- */
+  html[data-theme="light"]{
+    --bg:#f4f7fd; --ink:#0b1730; --mute:#4d5d7a; --line:rgba(30,64,140,.14);
+    --cyan:#0284c7; --amber:#b45309;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="light"] .bp{
+    background:
+      radial-gradient(900px 600px at var(--mx,70%) var(--my,15%), rgba(2,132,199,.12), transparent 60%),
+      radial-gradient(700px 500px at 5% 90%, rgba(139,92,246,.10), transparent 60%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(rgba(30,64,140,.05) 1px, transparent 1px) 0 0/12px 12px,
+      linear-gradient(90deg, rgba(30,64,140,.05) 1px, transparent 1px) 0 0/12px 12px,
+      var(--bg);
+  }
+  html[data-theme="light"] nav{background:linear-gradient(rgba(244,247,253,.92),rgba(244,247,253,0))}
+  html[data-theme="light"] h1 .a{background:linear-gradient(100deg,#0b1730 30%,var(--cyan));-webkit-background-clip:text;background-clip:text}
+  html[data-theme="light"] h1 .b{-webkit-text-stroke:1.6px rgba(11,23,48,.8)}
+  html[data-theme="light"] .chip{background:rgba(255,255,255,.92)}
+  html[data-theme="light"] .marquee{background:rgba(255,255,255,.7)}
+  html[data-theme="light"] .track{color:rgba(11,23,48,.45)}
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .cvc,
+  html[data-theme="light"] .qr{background:linear-gradient(160deg,#ffffff,#eef3fb);box-shadow:0 18px 40px -28px rgba(11,23,48,.35)}
+  html[data-theme="light"] .plate{background:rgba(11,23,48,.03)}
+  html[data-theme="light"] .tech span{background:rgba(255,255,255,.8)}
+  html[data-theme="light"] .sheet{background:linear-gradient(160deg,#ffffff,#eef3fb)}
+  html[data-theme="light"] .modal{background:rgba(11,23,48,.45)}
+  html[data-theme="light"] .sheet .lead,
+  html[data-theme="light"] .feat li,
+  html[data-theme="light"] .about p{color:#33415c}
+  html[data-theme="light"] .about p b,
+  html[data-theme="light"] .tl b{color:var(--ink)}
+  html[data-theme="light"] .specs{background:rgba(255,255,255,.75)}
+  html[data-theme="light"] .trial-banner{color:var(--ink)}
+  html[data-theme="light"] .trial-banner .grn{color:#15803d}
+  html[data-theme="light"] .lic.free{color:#15803d}
+  html[data-theme="light"] .ver,
+  html[data-theme="light"] .plan{background:rgba(255,255,255,.7)}
+  html[data-theme="light"] .btn.solid{color:#fff}
+  html[data-theme="light"] .photo{box-shadow:0 0 0 2px rgba(2,132,199,.45),0 30px 80px -24px rgba(2,132,199,.45)}
+
   @media (prefers-reduced-motion:reduce){
     *:not(.track){animation:none!important}
     *{transition:none!important}
@@ -344,11 +419,18 @@
 
 <nav>
   <a class="logo" href="#top" aria-label="Accueil"><span class="mark"><img id="siteLogo" src="logo-full.png" alt="Logo de Bilel Ben Jmaa"></span></a>
-  <div class="links">
-    <a href="#apps">Applications</a>
-    <a href="#about">À propos</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#contact">Contact</a>
+  <div class="navr">
+    <div class="links">
+      <a href="#apps">Applications</a>
+      <a href="#about">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="theme" role="group" aria-label="Thème">
+      <button type="button" data-m="auto" title="Automatique (selon l’appareil)" aria-label="Thème automatique">◐</button>
+      <button type="button" data-m="light" title="Clair" aria-label="Thème clair">☀</button>
+      <button type="button" data-m="dark" title="Sombre" aria-label="Thème sombre">☾</button>
+    </div>
   </div>
 </nav>
 
@@ -392,9 +474,9 @@
 
 <section id="apps">
   <div class="sh rv"><span class="n">01 /</span><h2>Mes applications</h2><div class="rule"></div></div>
-  <div class="grp rv" id="grpCivil"><span class="gi">📐</span><h3>Applications génie civil<small>Calcul · vérification · plans</small></h3><span class="cnt" id="cntCivil"></span></div>
+  <div class="grp rv" id="grpCivil"><span class="gi">📐</span><h3>Applications<small>Calcul · vérification · plans</small></h3><span class="cnt" id="cntCivil"></span></div>
   <div class="grid" id="gridCivil"></div>
-  <div class="grp rv" id="grpOther"><span class="gi">🧩</span><h3>Autres applications<small>Productivité · outils Windows</small></h3><span class="cnt" id="cntOther"></span></div>
+  <div class="grp rv" id="grpOther"><span class="gi">🧰</span><h3>Outils<small>Productivité · Windows · Automatisation</small></h3><span class="cnt" id="cntOther"></span></div>
   <div class="grid" id="gridOther"></div>
 </section>
 
@@ -455,6 +537,10 @@
     if (LOGOS.site) document.getElementById("siteLogo").src = LOGOS.site;
     if (LOGOS.favicon) document.getElementById("favicon").href = LOGOS.favicon;
   }
+
+  /* ---------- thème : Auto / Clair / Sombre ---------- */
+  document.querySelectorAll(".theme [data-m]").forEach(b =>
+    b.addEventListener("click", () => window.__setTheme(b.dataset.m)));
 
   /* ---------- header texts ---------- */
   const parts = PROFILE.name.toUpperCase().split(" ");
@@ -593,9 +679,10 @@
     grid.appendChild(el);
   });
 
+  const UNIT = { civil: ["app", "apps"], other: ["outil", "outils"] };
   [["civil","Civil"],["other","Other"]].forEach(([k, id]) => {
     if (!counts[k]) { document.getElementById("grp" + id).remove(); grids[k].remove(); }
-    else document.getElementById("cnt" + id).textContent = counts[k] + (counts[k] > 1 ? " apps" : " app");
+    else document.getElementById("cnt" + id).textContent = counts[k] + " " + UNIT[k][counts[k] > 1 ? 1 : 0];
   });
 
   document.getElementById("apps").addEventListener("click", e => {
