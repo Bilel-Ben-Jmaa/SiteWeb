@@ -7,6 +7,19 @@
 <meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, Raccourcis ARCHE, Iconic Desktop, ChakChoka.">
 <link rel="icon" type="image/png" href="favicon-icon.png" id="favicon">
 <script>
+/* Langue : fr / en / ar (mémorisée ; au premier passage, celle du navigateur). Appliquée avant l'affichage. */
+(function(){
+  var l = null;
+  try { l = localStorage.getItem("lang"); } catch(e){}
+  if (["fr","en","ar"].indexOf(l) < 0) {
+    var n = (navigator.language || "fr").toLowerCase();
+    l = n.indexOf("ar") === 0 ? "ar" : n.indexOf("en") === 0 ? "en" : "fr";
+  }
+  window.LANG = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  window.__setLang = function(x){ try { localStorage.setItem("lang", x); } catch(e){} location.reload(); };
+})();
 /* Thème : "auto" (suit Windows / le téléphone), "light" ou "dark". Appliqué avant l'affichage (pas de flash). */
 (function(){
   var mode = "auto";
@@ -30,7 +43,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#060d1f;
@@ -121,7 +134,7 @@
     background:rgba(6,13,31,.85);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px);white-space:nowrap;
     animation:float 6s ease-in-out infinite
   }
-  .chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:9px;vertical-align:middle;box-shadow:0 0 8px var(--cyan)}
+  .chip::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-inline-end:9px;vertical-align:middle;box-shadow:0 0 8px var(--cyan)}
   .c1{top:4%;right:-4%}.c2{bottom:12%;left:-8%;animation-delay:-2s}.c3{bottom:-2%;right:6%;animation-delay:-4s}
   @keyframes float{50%{transform:translateY(-8px)}}
 
@@ -157,7 +170,7 @@
   }
   .card:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
   .card:hover::before{opacity:1}
-  .card .num{position:absolute;top:22px;right:26px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+  .card .num{position:absolute;top:22px;inset-inline-end:26px;font-family:var(--mono);font-size:12px;color:var(--mute)}
   .plate{
     width:104px;height:104px;border-radius:26px;display:grid;place-items:center;position:relative;flex:none;
     background:rgba(255,255,255,.04);border:1px solid var(--line);
@@ -189,7 +202,7 @@
     border:1px solid var(--line);background:rgba(56,189,248,.08)}
   .grp h3{font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,2.2vw,1.45rem);letter-spacing:-.02em}
   .grp small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:0}
-  .grp .cnt{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--cyan);padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
+  .grp .cnt{margin-inline-start:auto;font-family:var(--mono);font-size:12px;color:var(--cyan);padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
 
   /* coming-soon cards */
   .card.soon{border-style:dashed;gap:20px;justify-content:space-between;min-height:260px}
@@ -212,9 +225,9 @@
     animation:pop .35s cubic-bezier(.2,1.3,.4,1);
   }
   @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
-  .x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--mute);transition:.2s}
+  .x{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--mute);transition:.2s}
   .x:hover{color:#fff;border-color:var(--acc);transform:rotate(90deg)}
-  .mh{display:flex;gap:20px;align-items:center;margin-bottom:22px;padding-right:40px}
+  .mh{display:flex;gap:20px;align-items:center;margin-bottom:22px;padding-inline-end:40px}
   .mh .plate{width:84px;height:84px;border-radius:22px}
   .mh .plate img,.mh .plate svg{width:62px;height:62px}
   .mh h3{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:-.02em}
@@ -229,7 +242,7 @@
   .vt{font-family:var(--display);font-weight:800;font-size:15px}
   .badge{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:99px;background:var(--acc);color:#04101f;font-weight:500}
   .badge.pre{background:transparent;border:1px solid var(--amber);color:var(--amber)}
-  .vd{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+  .vd{margin-inline-start:auto;font-family:var(--mono);font-size:11.5px;color:var(--mute)}
   .vn{color:var(--mute);font-size:14px;margin-top:8px}
   .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .file{
@@ -270,7 +283,7 @@
   .plan .pp{font-family:var(--display);font-weight:800;font-size:1.9rem;letter-spacing:-.03em;line-height:1.15}
   .plan .pp small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--mute);letter-spacing:0;margin-top:2px}
   .plan .pt{color:var(--mute);font-size:13.5px;flex:1;min-height:1.2em}
-  .plan .pb{position:absolute;top:-10px;right:14px}
+  .plan .pb{position:absolute;top:-10px;inset-inline-end:14px}
   .plan a.pick{margin-top:12px;text-align:center;font-family:var(--mono);font-size:12.5px;padding:10px 14px;border-radius:10px;
     border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc);transition:.25s}
   .plan a.pick:hover{background:var(--acc);color:#04101f;transform:translateY(-2px)}
@@ -291,10 +304,10 @@
   .cvc{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(160deg,rgba(14,28,64,.7),rgba(8,17,40,.85))}
   .cvc.wide{grid-column:1/-1}
   .cvc h4{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:20px}
-  .tl{position:relative;display:grid;gap:20px;padding-left:24px}
-  .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--cyan),transparent)}
+  .tl{position:relative;display:grid;gap:20px;padding-inline-start:24px}
+  .tl::before{content:"";position:absolute;inset-inline-start:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--cyan),transparent)}
   .tl > div{position:relative}
-  .tl > div::before{content:"";position:absolute;left:-24px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+  .tl > div::before{content:"";position:absolute;inset-inline-start:-24px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
   .tl span{display:block;font-family:var(--mono);font-size:12px;color:var(--amber)}
   .tl b{display:block;font-weight:600;color:#fff}
   .tl small{display:block;color:var(--mute);font-size:14px}
@@ -347,21 +360,48 @@
     .scroll{display:none}
     .c1{right:0}.c2{left:-2%}
     .qr{flex-direction:column;text-align:center}
-    .vd{margin-left:0;width:100%}
+    .vd{margin-inline-start:0;width:100%}
   }
   @media (max-width:480px){
     .links a:nth-child(4){display:none}
     .logo{font-size:11.5px}
     .mark img{height:22px}
   }
-  /* ---------- Sélecteur de thème (Auto / Clair / Sombre) ---------- */
+  /* ---------- Sélecteurs de thème (Auto / Clair / Sombre) et de langue (FR / EN / ع) ---------- */
   .navr{display:flex;align-items:center;gap:10px}
-  .theme{display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(120,170,255,.06)}
-  .theme button{width:32px;height:28px;border-radius:99px;font-size:14px;line-height:1;color:var(--mute);display:grid;place-items:center;transition:.25s}
-  .theme button:hover{color:var(--ink)}
+  .theme,.langs{display:flex;gap:2px;padding:3px;border-radius:99px;border:1px solid var(--line);background:rgba(120,170,255,.06)}
+  .theme button,.langs button{min-width:32px;height:28px;padding:0 6px;border-radius:99px;font-size:14px;line-height:1;color:var(--mute);display:grid;place-items:center;transition:.25s}
+  .langs button{font-family:var(--mono);font-size:11.5px;font-weight:500}
+  .langs button[data-l="ar"]{font-family:"Cairo",system-ui,sans-serif;font-size:14px}
+  .theme button:hover,.langs button:hover{color:var(--ink)}
   html[data-mode="auto"] .theme [data-m="auto"],
   html[data-mode="light"] .theme [data-m="light"],
-  html[data-mode="dark"] .theme [data-m="dark"]{background:var(--cyan);color:#fff;box-shadow:0 6px 16px -8px var(--cyan)}
+  html[data-mode="dark"] .theme [data-m="dark"],
+  html[lang="fr"] .langs [data-l="fr"],
+  html[lang="en"] .langs [data-l="en"],
+  html[lang="ar"] .langs [data-l="ar"]{background:var(--cyan);color:#fff;box-shadow:0 6px 16px -8px var(--cyan)}
+
+  /* ---------- Arabe : écriture de droite à gauche + police arabe ---------- */
+  html[lang="ar"]{
+    --display:"Cairo","Unbounded",system-ui,sans-serif;
+    --body:"Cairo","Instrument Sans",system-ui,sans-serif;
+    --mono:"Cairo","JetBrains Mono",ui-monospace,monospace;   /* police « code » sans arabe : lettres espacées */
+  }
+  html[lang="ar"] h1,html[lang="ar"] .sh h2,html[lang="ar"] .card h3,html[lang="ar"] .contact h2,
+  html[lang="ar"] .grp h3,html[lang="ar"] .mh h3{letter-spacing:0;line-height:1.25}
+  html[lang="ar"] .kicker,html[lang="ar"] .tag,html[lang="ar"] .sheet h4,html[lang="ar"] .cvc h4{letter-spacing:0}
+  html[dir="rtl"] .sh .rule{background:linear-gradient(270deg,var(--line),transparent)}
+  html[dir="rtl"] .qr{text-align:right}
+  html[dir="rtl"] .specs b{text-align:left}
+
+  /* petits écrans : la langue et le thème restent visibles, les liens du menu se cachent */
+  @media (max-width:600px){
+    nav .links{display:none}
+    .navr{gap:6px}
+  }
+  @media (max-width:400px){
+    .theme button,.langs button{min-width:26px;padding:0 4px;height:26px}
+  }
 
   /* ---------- Thème clair ---------- */
   html[data-theme="light"]{
@@ -418,18 +458,23 @@
 <div class="bp" id="bp"></div>
 
 <nav>
-  <a class="logo" href="#top" aria-label="Accueil"><span class="mark"><img id="siteLogo" src="logo-full.png" alt="Logo de Bilel Ben Jmaa"></span></a>
+  <a class="logo" href="#top" data-i18n-aria="home" aria-label="Accueil"><span class="mark"><img id="siteLogo" src="logo-full.png" alt="Logo de Bilel Ben Jmaa"></span></a>
   <div class="navr">
     <div class="links">
-      <a href="#apps">Applications</a>
-      <a href="#about">À propos</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#contact">Contact</a>
+      <a href="#apps" data-i18n="nav_apps">Applications</a>
+      <a href="#about" data-i18n="nav_about">À propos</a>
+      <a href="#parcours" data-i18n="nav_path">Parcours</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
     </div>
-    <div class="theme" role="group" aria-label="Thème">
-      <button type="button" data-m="auto" title="Automatique (selon l’appareil)" aria-label="Thème automatique">◐</button>
-      <button type="button" data-m="light" title="Clair" aria-label="Thème clair">☀</button>
-      <button type="button" data-m="dark" title="Sombre" aria-label="Thème sombre">☾</button>
+    <div class="langs" role="group" data-i18n-aria="lang" aria-label="Langue">
+      <button type="button" data-l="fr" title="Français">FR</button>
+      <button type="button" data-l="en" title="English">EN</button>
+      <button type="button" data-l="ar" title="العربية">ع</button>
+    </div>
+    <div class="theme" role="group" data-i18n-aria="theme" aria-label="Thème">
+      <button type="button" data-m="auto" data-i18n-title="theme_auto" title="Automatique (selon l’appareil)">◐</button>
+      <button type="button" data-m="light" data-i18n-title="theme_light" title="Clair">☀</button>
+      <button type="button" data-m="dark" data-i18n-title="theme_dark" title="Sombre">☾</button>
     </div>
   </div>
 </nav>
@@ -441,7 +486,7 @@
     <div class="role" id="role"></div>
     <p class="tagline" id="tagline"></p>
     <div class="cta">
-      <a class="btn solid" href="#apps">Voir mes applications ↓</a>
+      <a class="btn solid" href="#apps" data-i18n="cta_apps">Voir mes applications ↓</a>
       <a class="btn" id="ghBtn" href="#" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -465,7 +510,7 @@
     <div class="chip c3" id="chip3"></div>
   </div>
 
-  <div class="scroll"><span></span>scroll</div>
+  <div class="scroll"><span></span><i data-i18n="scroll" style="font-style:normal">scroll</i></div>
 </header>
 
 <div class="marquee" aria-hidden="true">
@@ -473,51 +518,51 @@
 </div>
 
 <section id="apps">
-  <div class="sh rv"><span class="n">01 /</span><h2>Mes applications</h2><div class="rule"></div></div>
-  <div class="grp rv" id="grpCivil"><span class="gi">📐</span><h3>Applications<small>Calcul · vérification · plans</small></h3><span class="cnt" id="cntCivil"></span></div>
+  <div class="sh rv"><span class="n">01 /</span><h2 data-i18n="sec_apps">Mes applications</h2><div class="rule"></div></div>
+  <div class="grp rv" id="grpCivil"><span class="gi">📐</span><h3><span data-i18n="grp_civil">Applications</span><small data-i18n="grp_civil_sub">Calcul · vérification · plans</small></h3><span class="cnt" id="cntCivil"></span></div>
   <div class="grid" id="gridCivil"></div>
-  <div class="grp rv" id="grpOther"><span class="gi">🧰</span><h3>Outils<small>Productivité · Windows · Automatisation</small></h3><span class="cnt" id="cntOther"></span></div>
+  <div class="grp rv" id="grpOther"><span class="gi">🧰</span><h3><span data-i18n="grp_tools">Outils</span><small data-i18n="grp_tools_sub">Productivité · Windows · Automatisation</small></h3><span class="cnt" id="cntOther"></span></div>
   <div class="grid" id="gridOther"></div>
 </section>
 
 <section id="about">
-  <div class="sh rv"><span class="n">02 /</span><h2>À propos</h2><div class="rule"></div></div>
+  <div class="sh rv"><span class="n">02 /</span><h2 data-i18n="sec_about">À propos</h2><div class="rule"></div></div>
   <div class="about">
-    <p class="rv">Je suis <b>ingénieur en génie civil</b>, formé à l’École Nationale d’Ingénieurs de Sfax. Le calcul de structures me passionne, et je le <b>combine avec la programmation</b> pour construire des outils réellement utiles : vérifier plus vite, dessiner automatiquement, éviter les erreurs.</p>
+    <p class="rv" data-i18n-html="about_p">Je suis <b>ingénieur en génie civil</b>, formé à l’École Nationale d’Ingénieurs de Sfax. Le calcul de structures me passionne, et je le <b>combine avec la programmation</b> pour construire des outils réellement utiles : vérifier plus vite, dessiner automatiquement, éviter les erreurs.</p>
     <div class="specs rv">
-      <div><span>Profil</span><b>Ingénieur génie civil</b></div>
-      <div><span>École</span><b>École Nationale d’Ingénieurs de Sfax</b></div>
-      <div><span>Spécialité</span><b>Ponts et chaussées</b></div>
+      <div><span data-i18n="spec_profile">Profil</span><b data-i18n="spec_profile_v">Ingénieur génie civil</b></div>
+      <div><span data-i18n="spec_school">École</span><b data-i18n="spec_school_v">École Nationale d’Ingénieurs de Sfax</b></div>
+      <div><span data-i18n="spec_major">Spécialité</span><b data-i18n="spec_major_v">Ponts et chaussées</b></div>
     </div>
   </div>
 </section>
 
 <section id="parcours">
-  <div class="sh rv"><span class="n">03 /</span><h2>Parcours</h2><div class="rule"></div></div>
+  <div class="sh rv"><span class="n">03 /</span><h2 data-i18n="sec_path">Parcours</h2><div class="rule"></div></div>
   <div class="cvgrid">
-    <div class="cvc rv"><h4>Formation</h4><div class="tl" id="tlFormation"></div></div>
-    <div class="cvc rv"><h4>Expériences</h4><div class="tl" id="tlExp"></div></div>
-    <div class="cvc rv" id="teachBox"><h4>Formations animées</h4><div class="tl" id="tlTeach"></div></div>
-    <div class="cvc wide rv"><h4>Compétences</h4><div id="skills"></div></div>
+    <div class="cvc rv"><h4 data-i18n="cv_formation">Formation</h4><div class="tl" id="tlFormation"></div></div>
+    <div class="cvc rv"><h4 data-i18n="cv_exp">Expériences</h4><div class="tl" id="tlExp"></div></div>
+    <div class="cvc rv" id="teachBox"><h4 data-i18n="cv_teach">Formations animées</h4><div class="tl" id="tlTeach"></div></div>
+    <div class="cvc wide rv"><h4 data-i18n="cv_skills">Compétences</h4><div id="skills"></div></div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <h2 class="rv">Un projet,<br>une idée ? <span>Parlons-en.</span></h2>
+  <h2 class="rv" data-i18n-html="contact_h2">Un projet,<br>une idée ? <span>Parlons-en.</span></h2>
   <div class="row rv" id="contactRow"></div>
 
   <div class="qr rv" id="qr" hidden>
     <div class="qrbox" id="qrbox"></div>
     <div class="qrt">
-      <b>Scanne-moi</b>
-      <span>Ouvre mon portfolio directement sur ton téléphone.</span>
+      <b data-i18n="qr_title">Scanne-moi</b>
+      <span data-i18n="qr_text">Ouvre mon portfolio directement sur ton téléphone.</span>
       <small id="qrurl"></small>
-      <button type="button" id="qrsave">Enregistrer le QR (PNG)</button>
+      <button type="button" id="qrsave" data-i18n="qr_save">Enregistrer le QR (PNG)</button>
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Bilel Ben Jmaa — conçu comme un plan, construit en code.</footer>
+<footer>© <span id="yr"></span> Bilel Ben Jmaa — <span data-i18n="footer">conçu comme un plan, construit en code.</span></footer>
 
 <!-- Modal: description + versions -->
 <div class="modal" id="modal" aria-hidden="true">
@@ -525,12 +570,130 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="projects.js"></script>
+<script src="projects.js?v=4"></script>
 <script>
 (function(){
   const GH = PROFILE.githubUsername;
   const hasUser = GH && !GH.startsWith("TON_");
   const ghUrl = "https://github.com/" + GH;
+
+  /* ---------- Langues : Français / English / العربية ---------- */
+  const LANG = window.LANG || "fr";
+  const I18N = {
+    fr: {
+      title: "Bilel Ben Jmaa — Ingénieur civil",
+      home: "Accueil", lang: "Langue", theme: "Thème",
+      theme_auto: "Automatique (selon l’appareil)", theme_light: "Clair", theme_dark: "Sombre",
+      nav_apps: "Applications", nav_about: "À propos", nav_path: "Parcours", nav_contact: "Contact",
+      cta_apps: "Voir mes applications ↓", scroll: "scroll", typing3: "Je code mes propres outils",
+      sec_apps: "Mes applications", grp_civil: "Applications", grp_civil_sub: "Calcul · vérification · plans",
+      grp_tools: "Outils", grp_tools_sub: "Productivité · Windows · Automatisation",
+      unit_app1: "app", unit_appN: "apps", unit_tool1: "outil", unit_toolN: "outils",
+      tag_civil: "Génie civil", tag_tool: "Outil", free: "Gratuit", paid: "Payant",
+      download: "Télécharger ↓", details: "Détails", soon: "Bientôt",
+      preparing: "Préparation…", download_word: "Téléchargement", started: " lancé",
+      sec_about: "À propos",
+      about_p: "Je suis <b>ingénieur en génie civil</b>, formé à l’École Nationale d’Ingénieurs de Sfax. Le calcul de structures me passionne, et je le <b>combine avec la programmation</b> pour construire des outils réellement utiles : vérifier plus vite, dessiner automatiquement, éviter les erreurs.",
+      spec_profile: "Profil", spec_profile_v: "Ingénieur génie civil",
+      spec_school: "École", spec_school_v: "École Nationale d’Ingénieurs de Sfax",
+      spec_major: "Spécialité", spec_major_v: "Ponts et chaussées",
+      sec_path: "Parcours", cv_formation: "Formation", cv_exp: "Expériences",
+      cv_teach: "Formations animées", cv_skills: "Compétences", see: "Voir ↗",
+      contact_h2: "Un projet,<br>une idée ? <span>Parlons-en.</span>",
+      qr_title: "Scanne-moi", qr_text: "Ouvre mon portfolio directement sur ton téléphone.",
+      qr_save: "Enregistrer le QR (PNG)", footer: "conçu comme un plan, construit en code.",
+      close: "Fermer", features: "Fonctionnalités", plans: "Abonnement", versions: "Versions disponibles",
+      latest: "Dernière", prerelease: "Préversion", see_release: "Voir la release ↗", version: "Version",
+      download_label: "Télécharger", open_releases: "Ouvrir la page des releases ↗",
+      no_user: "Renseigne githubUsername dans projects.js pour afficher les versions.",
+      no_release: "Aucune release publiée pour le moment.",
+      no_version: "Aucune version publiée pour le moment.",
+      load_error: "Impossible de charger les versions pour l’instant (limite GitHub ou réseau).",
+      trial: "Vous pouvez bénéficier d’un mois d’essai ", trial_free: "gratuit", currency: "DT",
+      locale: "fr-FR", mb: "Mo", kb: "Ko",
+      mq_concrete: "BÉTON ARMÉ", mq_structures: "STRUCTURES",
+    },
+    en: {
+      title: "Bilel Ben Jmaa — Civil engineer",
+      home: "Home", lang: "Language", theme: "Theme",
+      theme_auto: "Automatic (follows your device)", theme_light: "Light", theme_dark: "Dark",
+      nav_apps: "Apps", nav_about: "About", nav_path: "Background", nav_contact: "Contact",
+      cta_apps: "See my apps ↓", scroll: "scroll", typing3: "I code my own tools",
+      sec_apps: "My apps", grp_civil: "Applications", grp_civil_sub: "Design · checks · drawings",
+      grp_tools: "Tools", grp_tools_sub: "Productivity · Windows · Automation",
+      unit_app1: "app", unit_appN: "apps", unit_tool1: "tool", unit_toolN: "tools",
+      tag_civil: "Civil engineering", tag_tool: "Tool", free: "Free", paid: "Paid",
+      download: "Download ↓", details: "Details", soon: "Coming soon",
+      preparing: "Preparing…", download_word: "Download", started: " started",
+      sec_about: "About",
+      about_p: "I am a <b>civil engineer</b> trained at the National Engineering School of Sfax. I love structural design, and I <b>combine it with programming</b> to build genuinely useful tools: check faster, draw automatically, avoid mistakes.",
+      spec_profile: "Profile", spec_profile_v: "Civil engineer",
+      spec_school: "School", spec_school_v: "National Engineering School of Sfax",
+      spec_major: "Major", spec_major_v: "Roads and bridges",
+      sec_path: "Background", cv_formation: "Education", cv_exp: "Experience",
+      cv_teach: "Courses I teach", cv_skills: "Skills", see: "See ↗",
+      contact_h2: "A project,<br>an idea? <span>Let’s talk.</span>",
+      qr_title: "Scan me", qr_text: "Open my portfolio right on your phone.",
+      qr_save: "Save the QR code (PNG)", footer: "designed like a drawing, built in code.",
+      close: "Close", features: "Features", plans: "Subscription", versions: "Available versions",
+      latest: "Latest", prerelease: "Pre-release", see_release: "See the release ↗", version: "Version",
+      download_label: "Download", open_releases: "Open the releases page ↗",
+      no_user: "Set githubUsername in projects.js to show the versions.",
+      no_release: "No release published yet.",
+      no_version: "No version published yet.",
+      load_error: "Unable to load the versions right now (GitHub limit or network).",
+      trial: "You can get a one-month ", trial_free: "free trial", currency: "TND",
+      locale: "en-GB", mb: "MB", kb: "KB",
+      mq_concrete: "REINFORCED CONCRETE", mq_structures: "STRUCTURES",
+    },
+    ar: {
+      title: "بلال بن جمعة — مهندس مدني",
+      home: "الرئيسية", lang: "اللغة", theme: "المظهر",
+      theme_auto: "تلقائي (حسب الجهاز)", theme_light: "فاتح", theme_dark: "داكن",
+      nav_apps: "التطبيقات", nav_about: "من أنا", nav_path: "المسار", nav_contact: "تواصل",
+      cta_apps: "اكتشف تطبيقاتي ↓", scroll: "مرّر", typing3: "أبرمج أدواتي بنفسي",
+      sec_apps: "تطبيقاتي", grp_civil: "التطبيقات", grp_civil_sub: "حساب · تحقّق · مخطّطات",
+      grp_tools: "الأدوات", grp_tools_sub: "إنتاجية · Windows · أتمتة",
+      unit_app1: "تطبيق", unit_appN: "تطبيقات", unit_tool1: "أداة", unit_toolN: "أدوات",
+      tag_civil: "هندسة مدنية", tag_tool: "أداة", free: "مجاني", paid: "مدفوع",
+      download: "تحميل ↓", details: "التفاصيل", soon: "قريبًا",
+      preparing: "جارٍ التحضير…", download_word: "التحميل", started: " بدأ",
+      sec_about: "من أنا",
+      about_p: "أنا <b>مهندس في الهندسة المدنية</b>، تكوّنت في المدرسة الوطنية للمهندسين بصفاقس. يشغفني حساب المنشآت، <b>وأجمعه مع البرمجة</b> لبناء أدوات مفيدة حقًا: تحقّق أسرع، رسم آلي، وأخطاء أقل.",
+      spec_profile: "الملف", spec_profile_v: "مهندس مدني",
+      spec_school: "المدرسة", spec_school_v: "المدرسة الوطنية للمهندسين بصفاقس",
+      spec_major: "الاختصاص", spec_major_v: "الطرقات والجسور",
+      sec_path: "المسار", cv_formation: "التكوين", cv_exp: "الخبرات",
+      cv_teach: "تكوينات قدّمتها", cv_skills: "المهارات", see: "مشاهدة ↗",
+      contact_h2: "مشروع،<br>فكرة؟ <span>لنتحدّث.</span>",
+      qr_title: "امسحني", qr_text: "افتح ملفي مباشرة على هاتفك.",
+      qr_save: "حفظ رمز QR (PNG)", footer: "مُصمَّم كمخطّط، مبنيّ بالبرمجة.",
+      close: "إغلاق", features: "الميزات", plans: "الاشتراك", versions: "الإصدارات المتاحة",
+      latest: "الأحدث", prerelease: "إصدار تجريبي", see_release: "عرض الإصدار ↗", version: "إصدار",
+      download_label: "تحميل", open_releases: "فتح صفحة الإصدارات ↗",
+      no_user: "أدخل githubUsername في projects.js لعرض الإصدارات.",
+      no_release: "لا يوجد إصدار منشور حاليًا.",
+      no_version: "لا يوجد إصدار منشور حاليًا.",
+      load_error: "تعذّر تحميل الإصدارات حاليًا (حدّ GitHub أو الشبكة).",
+      trial: "يمكنك الاستفادة من شهر تجربة ", trial_free: "مجانية", currency: "د.ت",
+      locale: "ar-TN", mb: "م.ب", kb: "ك.ب",
+      mq_concrete: "الخرسانة المسلّحة", mq_structures: "المنشآت",
+    },
+  };
+  const T = k => (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.fr[k] != null ? I18N.fr[k] : k);
+  /* texte de projects.js : chaîne simple, ou { fr, en, ar } */
+  const L = v => (v && typeof v === "object" && !Array.isArray(v))
+    ? (v[LANG] != null ? v[LANG] : (v.fr != null ? v.fr : Object.values(v)[0]))
+    : v;
+  const tagOf = p => p.tag ? L(p.tag) : T(p.category === "civil" ? "tag_civil" : "tag_tool");
+
+  document.title = T("title");
+  document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = T(e.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(e => { e.innerHTML = T(e.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-title]").forEach(e => { e.title = T(e.dataset.i18nTitle); e.setAttribute("aria-label", T(e.dataset.i18nTitle)); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", T(e.dataset.i18nAria)));
+  document.querySelectorAll(".langs [data-l]").forEach(b =>
+    b.addEventListener("click", () => { if (b.dataset.l !== LANG) window.__setLang(b.dataset.l); }));
 
   /* ---------- logos (من LOGOS في projects.js) ---------- */
   if (typeof LOGOS !== "undefined") {
@@ -546,7 +709,7 @@
   const parts = PROFILE.name.toUpperCase().split(" ");
   document.getElementById("n1").textContent = parts[0];
   document.getElementById("n2").textContent = parts.slice(1).join(" ");
-  document.getElementById("tagline").textContent = PROFILE.tagline;
+  document.getElementById("tagline").textContent = L(PROFILE.tagline);
   document.getElementById("ghBtn").href = ghUrl;
   document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -559,11 +722,11 @@
   }
 
   /* ---------- chips around the photo ---------- */
-  (PROFILE.chips || []).slice(0, 3).forEach((t, i) => { document.getElementById("chip" + (i + 1)).textContent = t; });
+  (PROFILE.chips || []).slice(0, 3).forEach((t, i) => { document.getElementById("chip" + (i + 1)).textContent = L(t); });
   [1, 2, 3].forEach(i => { const c = document.getElementById("chip" + i); if (!c.textContent) c.remove(); });
 
   /* ---------- typing role ---------- */
-  const phrases = [PROFILE.role, PROFILE.school, "Je code mes propres outils"];
+  const phrases = [L(PROFILE.role), L(PROFILE.school), T("typing3")];
   const roleEl = document.getElementById("role");
   let pi = 0, ci = 0, del = false;
   (function tick(){
@@ -577,7 +740,7 @@
   })();
 
   /* ---------- marquee ---------- */
-  const words = ["PYTHON","VBA","AUTOCAD","ROBOT","REVIT","TEKLA","ARCHE","BIM","BÉTON ARMÉ","STRUCTURES"];
+  const words = ["PYTHON","VBA","AUTOCAD","ROBOT","REVIT","TEKLA","ARCHE","BIM",T("mq_concrete"),T("mq_structures")];
   const line = words.map(w => "<span>" + w + "</span><em>✦</em>").join("");
   document.getElementById("track").innerHTML = line + line;
 
@@ -630,19 +793,19 @@
     <p></p>
     <div class="tech"></div>
     <div class="acts"></div>`;
-  el.querySelector(".tag").textContent = p.tag || "Application";
+  el.querySelector(".tag").textContent = tagOf(p);
   el.querySelector("h3").textContent = p.name;
   const lic = el.querySelector(".lic"), paid = p.license === "paid";
   lic.classList.add(paid ? "paid" : "free");
-  lic.textContent = paid ? "Payant" : "Gratuit";
+  lic.textContent = paid ? T("paid") : T("free");
   const pEl = el.querySelector("p");
-  if (p.description) pEl.textContent = p.description; else pEl.remove();
-  (p.tech || []).forEach(t => el.querySelector(".tech").append(h("span", {}, t)));
+  if (p.description) pEl.textContent = L(p.description); else pEl.remove();
+  (p.tech || []).forEach(t => el.querySelector(".tech").append(h("span", {}, L(t))));
   if (!(p.tech || []).length) el.querySelector(".tech").remove();
   const acts = el.querySelector(".acts");
   acts.append(
-    h("button", { class: "dl", type: "button", "data-dl": i }, "Télécharger ↓"),
-    h("button", { type: "button", "data-open": i, "data-go": "top" }, "Détails"),
+    h("button", { class: "dl", type: "button", "data-dl": i }, T("download")),
+    h("button", { type: "button", "data-open": i, "data-go": "top" }, T("details")),
     h("a", { href: ghUrl + "/" + p.repo, target: "_blank", rel: "noopener" }, "GitHub ↗")
   );
   el.addEventListener("pointermove", e => {
@@ -666,7 +829,7 @@
         <span class="num">${String(n).padStart(2,"0")}</span>
         <div class="plate">${iconHTML(p)}</div>
         <h3></h3>
-        <div class="soonb"><i></i>Bientôt <span>· قريبا</span></div>`;
+        <div class="soonb"><i></i>${T("soon")}</div>`;
       el.querySelector("h3").textContent = p.name;
       grid.appendChild(el);
       // dès qu'une release (avec fichiers) existe sur GitHub, la carte devient normale automatiquement
@@ -679,7 +842,7 @@
     grid.appendChild(el);
   });
 
-  const UNIT = { civil: ["app", "apps"], other: ["outil", "outils"] };
+  const UNIT = { civil: [T("unit_app1"), T("unit_appN")], other: [T("unit_tool1"), T("unit_toolN")] };
   [["civil","Civil"],["other","Other"]].forEach(([k, id]) => {
     if (!counts[k]) { document.getElementById("grp" + id).remove(); grids[k].remove(); }
     else document.getElementById("cnt" + id).textContent = counts[k] + " " + UNIT[k][counts[k] > 1 ? 1 : 0];
@@ -693,8 +856,8 @@
   });
 
   /* ---------- GitHub releases (cached 10 min) ---------- */
-  const fmtSize = n => n > 1048576 ? (n/1048576).toFixed(1) + " Mo" : Math.max(1, Math.round(n/1024)) + " Ko";
-  const fmtDate = s => { try { return new Date(s).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}); } catch(e){ return ""; } };
+  const fmtSize = n => n > 1048576 ? (n/1048576).toFixed(1) + " " + T("mb") : Math.max(1, Math.round(n/1024)) + " " + T("kb");
+  const fmtDate = s => { try { return new Date(s).toLocaleDateString(T("locale"), {day:"numeric", month:"short", year:"numeric"}); } catch(e){ return ""; } };
 
   async function loadReleases(repo){
     if (!hasUser) return { ok:false, reason:"nouser", list:[] };
@@ -756,7 +919,7 @@
   async function quickDownload(i, btn){
     const p = PROJECTS[i];
     const label = btn.textContent;
-    btn.classList.add("busy"); btn.textContent = "Préparation…";
+    btn.classList.add("busy"); btn.textContent = T("preparing");
     let url = null, name = "";
     const res = await loadFor(p);
     const latest = res.list.find(r => !r.pre && r.files.length) || res.list.find(r => r.files.length);
@@ -764,7 +927,7 @@
     else if ((p.downloads || []).length) { url = p.downloads[0].url; name = p.downloads[0].version || ""; }
     btn.classList.remove("busy");
     if (url) {
-      btn.textContent = "✓ " + (name || "Téléchargement") + " lancé";
+      btn.textContent = "✓ " + (name || T("download_word")) + T("started");
       const a = document.createElement("a");
       a.href = url; a.download = ""; a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
@@ -781,16 +944,16 @@
     const m = list.find(x => x.id === "monthly"), y = list.find(x => x.id === "yearly");
     const save = m && y ? m.price * 12 - y.price : 0;
     const trialLine = h("div", { class:"trial-banner" },
-      "Vous pouvez bénéficier d’un mois d’essai ",
-      h("span", { class:"grn" }, "gratuit"));
+      T("trial"),
+      h("span", { class:"grn" }, T("trial_free")));
     const wrap = h("div", { class:"plans" });
     list.forEach(pl => {
       const free = !pl.price;
       wrap.append(h("div", { class:"plan" + (pl.best ? " best" : "") },
-        pl.best && save > 0 ? h("span", { class:"pb badge" }, "−" + save + " DT") : null,
-        h("div", { class:"pn" }, pl.name),
-        h("div", { class:"pp" }, free ? "Gratuit" : pl.price + " DT", h("small", {}, pl.unit)),
-        h("div", { class:"pt" }, pl.note || "")));
+        pl.best && save > 0 ? h("span", { class:"pb badge" }, "−" + save + " " + T("currency")) : null,
+        h("div", { class:"pn" }, L(pl.name)),
+        h("div", { class:"pp" }, free ? T("free") : pl.price + " " + T("currency"), h("small", {}, L(pl.unit))),
+        h("div", { class:"pt" }, L(pl.note) || "")));
     });
     return h("div", {}, wrap, trialLine);
   }
@@ -802,32 +965,35 @@
     sheet.style.setProperty("--acc", p.accent || "#38bdf8");
     sheet.innerHTML = "";
 
-    const close = h("button", { class:"x", type:"button", "aria-label":"Fermer" }, "✕");
+    const close = h("button", { class:"x", type:"button", "aria-label":T("close") }, "✕");
     close.addEventListener("click", closeModal);
 
     const head = h("div", { class:"mh" },
       h("div", { class:"plate", html: iconHTML(p) }),
-      h("div", {}, h("div", { class:"trow" }, h("div", { class:"tag" }, p.tag || "Application"), h("span", { class:"lic " + (isPaid ? "paid" : "free") }, isPaid ? "Payant" : "Gratuit")), h("h3", { id:"mTitle" }, p.name))
+      h("div", {}, h("div", { class:"trow" }, h("div", { class:"tag" }, tagOf(p)), h("span", { class:"lic " + (isPaid ? "paid" : "free") }, isPaid ? T("paid") : T("free"))), h("h3", { id:"mTitle" }, p.name))
     );
 
-    const hasFeats = Array.isArray(p.features) && p.features.length > 0;
-    const feats = hasFeats ? h("ul", { class:"feat" }, p.features.map(f => h("li", {}, f))) : null;
+    const featList = L(p.features);
+    const hasFeats = Array.isArray(featList) && featList.length > 0;
+    const feats = hasFeats ? h("ul", { class:"feat" }, featList.map(f => h("li", {}, L(f)))) : null;
 
     const versHost = h("div", { class:"vers", id:"versions" }, h("div", { class:"spin2" }));
-    const versTitle = h("h4", { id:"versTitle" }, "Versions disponibles");
-    const plansTitle = h("h4", { id:"plansTitle" }, "Abonnement");
+    const versTitle = h("h4", { id:"versTitle" }, T("versions"));
+    const plansTitle = h("h4", { id:"plansTitle" }, T("plans"));
 
     sheet.append(
       close,
       head,
-      (p.long || p.description) ? h("p", { class:"lead" }, p.long || p.description) : null,
-      hasFeats ? h("h4", {}, "Fonctionnalités") : null,
+      (p.long || p.description) ? h("p", { class:"lead" }, L(p.long || p.description)) : null,
+      hasFeats ? h("h4", {}, T("features")) : null,
       feats,
       isPaid ? plansTitle : null,
       isPaid ? plansBlock(p) : null,
       versTitle,
       versHost
     );
+    // (append() écrivait « null » pour les blocs absents, ex. abonnement des apps gratuites)
+    [...sheet.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent === "null") n.remove(); });
 
     modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
     document.body.classList.add("lock");
@@ -844,14 +1010,14 @@
       const row = h("div", { class:"ver" },
         h("div", { class:"vh" },
           h("span", { class:"vt" }, r.name === r.tag ? r.tag : r.name + " · " + r.tag),
-          isLatest ? h("span", { class:"badge" }, "Dernière") : null,
-          r.pre ? h("span", { class:"badge pre" }, "Préversion") : null,
+          isLatest ? h("span", { class:"badge" }, T("latest")) : null,
+          r.pre ? h("span", { class:"badge pre" }, T("prerelease")) : null,
           h("span", { class:"vd" }, fmtDate(r.date))));
       const note = r.notes.replace(/[#*`>\r]/g, "").trim().split("\n").filter(Boolean).slice(0,2).join(" · ");
       if (note) row.append(h("div", { class:"vn" }, note.length > 160 ? note.slice(0,160) + "…" : note));
       row.append(h("div", { class:"files" },
         r.files.length ? r.files.map(fileLink)
-          : h("a", { class:"file", href:r.page, target:"_blank", rel:"noopener" }, "Voir la release ↗")));
+          : h("a", { class:"file", href:r.page, target:"_blank", rel:"noopener" }, T("see_release"))));
       versHost.append(row); shown++;
     });
 
@@ -859,23 +1025,23 @@
       p.downloads.forEach((d, idx) => {
         versHost.append(h("div", { class:"ver" },
           h("div", { class:"vh" },
-            h("span", { class:"vt" }, d.version || "Version"),
-            idx === 0 ? h("span", { class:"badge" }, "Dernière") : null,
+            h("span", { class:"vt" }, d.version || T("version")),
+            idx === 0 ? h("span", { class:"badge" }, T("latest")) : null,
             d.date ? h("span", { class:"vd" }, fmtDate(d.date)) : null),
           h("div", { class:"files" },
-            h("a", { class:"file", href:d.url, download:"", rel:"noopener" }, "↓ " + (d.label || "Télécharger"), d.size ? h("small", {}, d.size) : null))));
+            h("a", { class:"file", href:d.url, download:"", rel:"noopener" }, "↓ " + (d.label || T("download_label")), d.size ? h("small", {}, d.size) : null))));
         shown++;
       });
     }
 
     if (!shown) {
       let msg;
-      if (!hasUser) msg = "Renseigne githubUsername dans projects.js pour afficher les versions.";
-      else if (res.reason === 404) msg = "Aucune release publiée pour le moment.";
-      else if (res.ok) msg = "Aucune version publiée pour le moment.";
-      else msg = "Impossible de charger les versions pour l’instant (limite GitHub ou réseau).";
+      if (!hasUser) msg = T("no_user");
+      else if (res.reason === 404) msg = T("no_release");
+      else if (res.ok) msg = T("no_version");
+      else msg = T("load_error");
       versHost.append(h("div", { class:"note" }, msg + " ",
-        h("a", { href:repoUrl + "/releases", target:"_blank", rel:"noopener" }, "Ouvrir la page des releases ↗")));
+        h("a", { href:repoUrl + "/releases", target:"_blank", rel:"noopener" }, T("open_releases"))));
     }
 
     if (go === "versions") versTitle.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -901,8 +1067,8 @@
     const tl = (id, arr) => {
       const host = document.getElementById(id);
       (arr || []).forEach(x => host.append(h("div", {},
-        h("span", {}, x.when), h("b", {}, x.what), x.where ? h("small", {}, x.where) : null,
-        x.url ? h("a", { class:"lnk", href:x.url, target:"_blank", rel:"noopener" }, x.urlLabel || "Voir ↗") : null)));
+        h("span", {}, L(x.when)), h("b", {}, L(x.what)), x.where ? h("small", {}, L(x.where)) : null,
+        x.url ? h("a", { class:"lnk", href:x.url, target:"_blank", rel:"noopener" }, L(x.urlLabel) || T("see")) : null)));
     };
     tl("tlFormation", CV.formation);
     tl("tlExp", CV.experiences);
@@ -910,7 +1076,7 @@
     else document.getElementById("teachBox").remove();
     const sk = document.getElementById("skills");
     (CV.skills || []).forEach(g => sk.append(h("div", { class:"sg" },
-      h("p", {}, g.title), h("div", { class:"tech" }, g.items.map(t => h("span", {}, t))))));
+      h("p", {}, L(g.title)), h("div", { class:"tech" }, g.items.map(t => h("span", {}, L(t)))))));
   }
 
   /* ---------- QR code ---------- */
