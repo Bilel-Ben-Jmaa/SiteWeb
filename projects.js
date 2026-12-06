@@ -218,7 +218,7 @@ const PROJECTS = [
     license: "free",
     repo: "Raccourcis-ARCHE",
     icon: LOGOS.raccourcisArche,
-    accent: "#22c55e",
+    accent: "#94a3b8",
     downloads: [],
   },
   {
