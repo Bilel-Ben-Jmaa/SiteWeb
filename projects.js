@@ -214,7 +214,7 @@ const PROJECTS = [
            "زرّ تشغيل / إيقاف، سجلّ العمليات، والتصغير قرب الساعة",
            "واجهة بالفرنسية والإنجليزية والعربية، مظهر فاتح أو داكن"],
     },
-    tech: ["ARCHE 2024", "BAEL / EC2", "Windows"],
+    tech: ["Windows","ARCHE 2024"],
     license: "free",
     repo: "Raccourcis-ARCHE",
     icon: LOGOS.raccourcisArche,
