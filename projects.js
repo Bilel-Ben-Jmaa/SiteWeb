@@ -22,13 +22,10 @@ const LOGOS = {
 const PROFILE = {
   githubUsername: "Bilel-Ben-Jmaa",
   name: "Bilel Ben Jmaa",
+  name_ar: "بلال بن جماعة",
   role: { fr: "Ingénieur en génie civil", en: "Civil engineer", ar: "مهندس في الهندسة المدنية" },
   school: { fr: "ENIS · Sfax, Tunisie", en: "ENIS · Sfax, Tunisia", ar: "ENIS · صفاقس، تونس" },
-  chips: [
-    { fr: "Créativité", en: "Creativity", ar: "إبداع" },
-    { fr: "Innovation", en: "Innovation", ar: "ابتكار" },
-    { fr: "Précision",  en: "Precision",  ar: "دقّة" },
-  ],
+  chips: [],
   tagline: {
     fr: "Je relie le calcul de structures et la programmation : des outils qui automatisent les vérifications et les plans.",
     en: "I bring structural design and programming together: tools that automate checks and drawings.",

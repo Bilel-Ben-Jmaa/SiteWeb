@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilel Ben Jmaa — Ingénieur civil</title>
-<meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, ARX, Iconic Desktop, ChakChoka, Lamet Lahbeb.">
+<meta name="description" content="Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, ARX, Iconic Desktop, ChakChoka, Lamet Lahbeb.">
 <link rel="icon" type="image/png" href="favicon-icon.png" id="favicon">
 <script>
 /* Langue : fr / en / ar (mémorisée ; au premier passage, celle du navigateur). Appliquée avant l'affichage. */
@@ -156,7 +156,7 @@
   .sh .rule{flex:1;min-width:60px;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
   /* ---------- Cards ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
   .card{
     --acc:var(--cyan);
     position:relative;border-radius:24px;padding:30px;overflow:hidden;
@@ -482,7 +482,6 @@
 
 <header class="hero" id="top">
   <div>
-    <div class="kicker">Portfolio · 2026</div>
     <h1><span class="a" id="n1">BILEL</span><span class="b" id="n2">BEN JMAA</span></h1>
     <div class="role" id="role"></div>
     <p class="tagline" id="tagline"></p>
@@ -558,7 +557,7 @@
     <div class="qrbox" id="qrbox"></div>
     <div class="qrt">
       <b data-i18n="qr_title">Scanne-moi</b>
-      <span data-i18n="qr_text">Ouvre mon portfolio directement sur ton téléphone.</span>
+      <span data-i18n="qr_text">Ouvre le site directement sur ton téléphone.</span>
       <small id="qrurl"></small>
       <button type="button" id="qrsave" data-i18n="qr_save">Enregistrer le QR (PNG)</button>
     </div>
@@ -604,7 +603,7 @@
       sec_path: "Parcours", cv_formation: "Formation", cv_exp: "Expériences",
       cv_teach: "Formations animées", cv_skills: "Compétences", see: "Voir ↗",
       contact_h2: "Un projet,<br>une idée ? <span>Parlons-en.</span>",
-      qr_title: "Scanne-moi", qr_text: "Ouvre mon portfolio directement sur ton téléphone.",
+      qr_title: "Scanne-moi", qr_text: "Ouvre le site directement sur ton téléphone.",
       qr_save: "Enregistrer le QR (PNG)", footer: "conçu comme un plan, construit en code.",
       close: "Fermer", features: "Fonctionnalités", plans: "Abonnement", versions: "Versions disponibles",
       latest: "Dernière", prerelease: "Préversion", see_release: "Voir la release ↗", version: "Version",
@@ -638,7 +637,7 @@
       sec_path: "Background", cv_formation: "Education", cv_exp: "Experience",
       cv_teach: "Courses I teach", cv_skills: "Skills", see: "See ↗",
       contact_h2: "A project,<br>an idea? <span>Let’s talk.</span>",
-      qr_title: "Scan me", qr_text: "Open my portfolio right on your phone.",
+      qr_title: "Scan me", qr_text: "Open the site right on your phone.",
       qr_save: "Save the QR code (PNG)", footer: "designed like a drawing, built in code.",
       close: "Close", features: "Features", plans: "Subscription", versions: "Available versions",
       latest: "Latest", prerelease: "Pre-release", see_release: "See the release ↗", version: "Version",
@@ -652,7 +651,7 @@
       mq_concrete: "REINFORCED CONCRETE", mq_structures: "STRUCTURES",
     },
     ar: {
-      title: "بلال بن جمعة — مهندس مدني",
+      title: "بلال بن جماعة — مهندس مدني",
       home: "الرئيسية", lang: "اللغة", theme: "المظهر",
       theme_auto: "تلقائي (حسب الجهاز)", theme_light: "فاتح", theme_dark: "داكن",
       nav_apps: "التطبيقات", nav_about: "من أنا", nav_path: "المسار", nav_contact: "تواصل",
@@ -672,7 +671,7 @@
       sec_path: "المسار", cv_formation: "التكوين", cv_exp: "الخبرات",
       cv_teach: "تكوينات قدّمتها", cv_skills: "المهارات", see: "مشاهدة ↗",
       contact_h2: "مشروع،<br>فكرة؟ <span>لنتحدّث.</span>",
-      qr_title: "امسحني", qr_text: "افتح ملفي مباشرة على هاتفك.",
+      qr_title: "امسحني", qr_text: "افتح الموقع مباشرة على هاتفك.",
       qr_save: "حفظ رمز QR (PNG)", footer: "مُصمَّم كمخطّط، مبنيّ بالبرمجة.",
       close: "إغلاق", features: "الميزات", plans: "الاشتراك", versions: "الإصدارات المتاحة",
       latest: "الأحدث", prerelease: "إصدار تجريبي", see_release: "عرض الإصدار ↗", version: "إصدار",
@@ -712,7 +711,8 @@
     b.addEventListener("click", () => window.__setTheme(b.dataset.m)));
 
   /* ---------- header texts ---------- */
-  const parts = PROFILE.name.toUpperCase().split(" ");
+  const fullName = (LANG === "ar" && PROFILE.name_ar) ? PROFILE.name_ar : PROFILE.name.toUpperCase();
+  const parts = fullName.split(" ");
   document.getElementById("n1").textContent = parts[0];
   document.getElementById("n2").textContent = parts.slice(1).join(" ");
   document.getElementById("tagline").textContent = L(PROFILE.tagline);
@@ -1110,7 +1110,7 @@
         cv.getContext("2d").drawImage(img, 0, 0, 720, 720);
         cv.toBlob(b => {
           const a = document.createElement("a");
-          a.href = URL.createObjectURL(b); a.download = "qr-portfolio.png"; a.click();
+          a.href = URL.createObjectURL(b); a.download = "qr-bilel.png"; a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         });
       };
