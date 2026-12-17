@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilel Ben Jmaa — Ingénieur civil</title>
-<meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, ARX, Iconic Desktop, ChakChoka.">
+<meta name="description" content="Portfolio de Bilel Ben Jmaa, ingénieur en génie civil : DIBA, DICM, DIOA, ARX, Iconic Desktop, ChakChoka, Lamet Lahbeb.">
 <link rel="icon" type="image/png" href="favicon-icon.png" id="favicon">
 <script>
 /* Langue : fr / en / ar (mémorisée ; au premier passage, celle du navigateur). Appliquée avant l'affichage. */
@@ -202,6 +202,7 @@
     border:1px solid var(--line);background:rgba(56,189,248,.08)}
   .grp h3{font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,2.2vw,1.45rem);letter-spacing:-.02em}
   .grp small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:0}
+  #grpGames .gi{background:rgba(224,50,74,.12);border-color:rgba(224,50,74,.35)}
   .grp .cnt{margin-inline-start:auto;font-family:var(--mono);font-size:12px;color:var(--cyan);padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
 
   /* coming-soon cards */
@@ -523,6 +524,8 @@
   <div class="grid" id="gridCivil"></div>
   <div class="grp rv" id="grpOther"><span class="gi">🧰</span><h3><span data-i18n="grp_tools">Outils</span><small data-i18n="grp_tools_sub">Productivité · Windows · Automatisation</small></h3><span class="cnt" id="cntOther"></span></div>
   <div class="grid" id="gridOther"></div>
+  <div class="grp rv" id="grpGames"><span class="gi">🎮</span><h3><span data-i18n="grp_games">Jeux vidéo</span><small data-i18n="grp_games_sub">Entre amis · Windows · Godot</small></h3><span class="cnt" id="cntGames"></span></div>
+  <div class="grid" id="gridGames"></div>
 </section>
 
 <section id="about">
@@ -589,6 +592,7 @@
       sec_apps: "Mes applications", grp_civil: "Applications", grp_civil_sub: "Calcul · vérification · plans",
       grp_tools: "Outils", grp_tools_sub: "Productivité · Windows · Automatisation",
       unit_app1: "app", unit_appN: "apps", unit_tool1: "outil", unit_toolN: "outils",
+      grp_games: "Jeux vidéo", grp_games_sub: "Entre amis · Windows · Godot", unit_game1: "jeu", unit_gameN: "jeux", tag_game: "Jeu vidéo",
       tag_civil: "Génie civil", tag_tool: "Outil", free: "Gratuit", paid: "Payant",
       download: "Télécharger ↓", details: "Détails", soon: "Bientôt",
       preparing: "Préparation…", download_word: "Téléchargement", started: " lancé",
@@ -622,6 +626,7 @@
       sec_apps: "My apps", grp_civil: "Applications", grp_civil_sub: "Design · checks · drawings",
       grp_tools: "Tools", grp_tools_sub: "Productivity · Windows · Automation",
       unit_app1: "app", unit_appN: "apps", unit_tool1: "tool", unit_toolN: "tools",
+      grp_games: "Video games", grp_games_sub: "With friends · Windows · Godot", unit_game1: "game", unit_gameN: "games", tag_game: "Video game",
       tag_civil: "Civil engineering", tag_tool: "Tool", free: "Free", paid: "Paid",
       download: "Download ↓", details: "Details", soon: "Coming soon",
       preparing: "Preparing…", download_word: "Download", started: " started",
@@ -655,6 +660,7 @@
       sec_apps: "تطبيقاتي", grp_civil: "التطبيقات", grp_civil_sub: "حساب · تحقّق · مخطّطات",
       grp_tools: "الأدوات", grp_tools_sub: "إنتاجية · Windows · أتمتة",
       unit_app1: "تطبيق", unit_appN: "تطبيقات", unit_tool1: "أداة", unit_toolN: "أدوات",
+      grp_games: "ألعاب الفيديو", grp_games_sub: "مع الأصحاب · Windows · Godot", unit_game1: "لعبة", unit_gameN: "ألعاب", tag_game: "لعبة فيديو",
       tag_civil: "هندسة مدنية", tag_tool: "أداة", free: "مجاني", paid: "مدفوع",
       download: "تحميل ↓", details: "التفاصيل", soon: "قريبًا",
       preparing: "جارٍ التحضير…", download_word: "التحميل", started: " بدأ",
@@ -685,7 +691,7 @@
   const L = v => (v && typeof v === "object" && !Array.isArray(v))
     ? (v[LANG] != null ? v[LANG] : (v.fr != null ? v.fr : Object.values(v)[0]))
     : v;
-  const tagOf = p => p.tag ? L(p.tag) : T(p.category === "civil" ? "tag_civil" : "tag_tool");
+  const tagOf = p => p.tag ? L(p.tag) : T(p.category === "civil" ? "tag_civil" : p.category === "game" ? "tag_game" : "tag_tool");
 
   document.title = T("title");
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = T(e.dataset.i18n); });
@@ -781,8 +787,8 @@
   }
 
   /* ---------- cards ---------- */
-  const grids = { civil: document.getElementById("gridCivil"), other: document.getElementById("gridOther") };
-  const counts = { civil: 0, other: 0 };
+  const grids = { civil: document.getElementById("gridCivil"), other: document.getElementById("gridOther"), games: document.getElementById("gridGames") };
+  const counts = { civil: 0, other: 0, games: 0 };
   function fillFull(el, p, i, n){
     el.classList.remove("soon");
   el.innerHTML = `
@@ -816,7 +822,7 @@
   }
 
   PROJECTS.forEach((p, i) => {
-    const cat = p.category === "civil" ? "civil" : "other";
+    const cat = p.category === "civil" ? "civil" : p.category === "game" ? "games" : "other";
     const grid = grids[cat];
     const n = ++counts[cat];
     const el = document.createElement("article");
@@ -842,8 +848,8 @@
     grid.appendChild(el);
   });
 
-  const UNIT = { civil: [T("unit_app1"), T("unit_appN")], other: [T("unit_tool1"), T("unit_toolN")] };
-  [["civil","Civil"],["other","Other"]].forEach(([k, id]) => {
+  const UNIT = { civil: [T("unit_app1"), T("unit_appN")], other: [T("unit_tool1"), T("unit_toolN")], games: [T("unit_game1"), T("unit_gameN")] };
+  [["civil","Civil"],["other","Other"],["games","Games"]].forEach(([k, id]) => {
     if (!counts[k]) { document.getElementById("grp" + id).remove(); grids[k].remove(); }
     else document.getElementById("cnt" + id).textContent = counts[k] + " " + UNIT[k][counts[k] > 1 ? 1 : 0];
   });

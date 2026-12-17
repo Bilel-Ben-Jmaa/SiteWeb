@@ -16,6 +16,7 @@ const LOGOS = {
   iconicDesktop: "iconic-desktop.png",
   chakchoka:     "chakchoka.png",
   arx:           "arx.png",
+  lametLahbeb:   "lamet-lahbeb.png",
 };
 
 const PROFILE = {
@@ -294,6 +295,50 @@ const PROJECTS = [
     repo: "ChakChoka-Setup",
     icon: LOGOS.chakchoka,
     accent: "#f97316",
+    downloads: [],
+  },
+  {
+    name: "Lamet Lahbeb",
+    soon: true,                 // « Bientôt » tant qu'il n'y a pas de release sur GitHub ; devient normale automatiquement après
+    category: "game",
+    description: {
+      fr: "Mes amis en pixel art, sur le bureau Windows : ils discutent, se taquinent, et on joue ensemble.",
+      en: "My friends in pixel art, living on the Windows desktop: they chat, tease each other, and we play together.",
+      ar: "أصحابي بالبيكسل آرت على سطح مكتب Windows: يتحدّثون، يتمازحون، ونلعب معًا.",
+    },
+    long: {
+      fr: "Lamet Lahbeb (لمّة الأحباب) est un jeu que j’ai fait pour mes amis. Douze personnages, chacun avec ses expressions et ses manies, vivent sur le bureau par-dessus les fenêtres : ils marchent, discutent entre eux et avec toi, réagissent à ce que tu fais et t’aident au quotidien (ranger un dossier, rappels, tâches répétitives). Quatre modes : Bureau, Catch, Foot et Guerre des programmes. Le jeu se met à jour tout seul. Réservé aux amis : un mot de passe est demandé au premier lancement.",
+      en: "Lamet Lahbeb (لمّة الأحباب) is a game I made for my friends. Twelve characters, each with their own sayings and habits, live on the desktop above your windows: they walk around, chat with each other and with you, react to what you do and help you day to day (tidying a folder, reminders, repetitive tasks). Four modes: Desktop, Wrestling, Football and Programs War. The game updates itself. For friends only: a password is asked on first launch.",
+      ar: "لمّة الأحباب لعبة صنعتها لأصحابي. اثنا عشر شخصية، لكلّ منها عباراتها وعاداتها، تعيش على سطح المكتب فوق النوافذ: تمشي وتتحدّث فيما بينها ومعك، وتتفاعل مع ما تفعله وتساعدك يوميًا (ترتيب مجلّد، تذكيرات، مهام متكرّرة). أربعة أنماط: المكتب، المصارعة، كرة القدم وحرب البرامج. اللعبة تتحدّث وحدها. خاصّة بالأصحاب: كلمة سرّ تُطلب عند أوّل تشغيل.",
+    },
+    features: {
+      fr: ["12 personnages en pixel art, chacun avec sa personnalité, ses répliques et sa garde-robe",
+           "Mode Bureau : ils vivent sur l’écran, discutent et réagissent à ce que tu fais",
+           "Assistant : rangement de dossiers, rappels, tâches répétitives enregistrées",
+           "Catch et Foot à deux sur le même clavier ou contre l’ordinateur",
+           "Guerre des programmes : les icônes de ton PC t’attaquent",
+           "Mise à jour automatique depuis GitHub",
+           "100 % local : rien n’est envoyé sur internet"],
+      en: ["12 pixel-art characters, each with their own personality, lines and wardrobe",
+           "Desktop mode: they live on your screen, chat and react to what you do",
+           "Assistant: folder tidying, reminders, recorded repetitive tasks",
+           "Wrestling and Football, two players on one keyboard or against the computer",
+           "Programs War: your PC's icons attack you",
+           "Automatic updates from GitHub",
+           "100% local: nothing is sent over the internet"],
+      ar: ["12 شخصية بالبيكسل آرت، لكلّ منها شخصيّتها وعباراتها وملابسها",
+           "نمط المكتب: تعيش على الشاشة، تتحدّث وتتفاعل مع ما تفعله",
+           "مساعد: ترتيب المجلّدات، تذكيرات، مهام متكرّرة مسجّلة",
+           "المصارعة وكرة القدم لاعبان على نفس لوحة المفاتيح أو ضدّ الحاسوب",
+           "حرب البرامج: أيقونات حاسوبك تهاجمك",
+           "تحديث تلقائي من GitHub",
+           "محلّي 100٪: لا يُرسَل أيّ شيء عبر الإنترنت"],
+    },
+    tech: ["Windows", "Godot 4", "Pixel art"],
+    license: "free",
+    repo: "lamet-lahbeb",
+    icon: LOGOS.lametLahbeb,
+    accent: "#e0324a",
     downloads: [],
   },
 ];
